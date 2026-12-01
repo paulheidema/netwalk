@@ -357,5 +357,22 @@ if (last) { setGauge(last.score, 'Last reading'); spark(); }
 if (C.resumeIfActive()) { $('banner').textContent = 'Your walk was still going, so it has carried on.'; $('banner').classList.add('on'); setTimeout(() => $('banner').classList.remove('on'), 8000); }
 renderWalk();
 </script>
+<!-- pauls-apps-switcher -->
+<style>
+#pa-btn{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:9999;width:40px;height:40px;border-radius:12px;border:0;background:rgb(30 64 69 / .88);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgb(0 0 0 / .2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#pa-btn svg{width:20px;height:20px;fill:#fff}
+#pa-btn:focus-visible,#pa-menu a:focus-visible{outline:3px solid #e85d8f;outline-offset:2px}
+#pa-menu{position:fixed;left:auto;bottom:auto;max-width:calc(100vw - 24px);top:calc(56px + env(safe-area-inset-top,0px));right:12px;z-index:9999;min-width:210px;background:#fff;color:#111;border-radius:16px;padding:6px;box-shadow:0 12px 36px rgb(0 0 0 / .25);display:none;font:600 16px -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+#pa-menu.open{display:block}
+#pa-menu a{display:flex;flex-direction:row;justify-content:flex-start;font-size:16px;font-weight:600;line-height:1.2;margin:0;border:0;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;color:#111;text-decoration:none;min-height:44px}
+#pa-menu a:hover{background:#f4f5f5}
+#pa-menu a[aria-current]{background:#fde8ef;color:#c23d6f}
+#pa-menu i{display:block;width:14px;height:14px;border-radius:5px;flex:none}
+@media (prefers-color-scheme:dark){#pa-menu{background:#171d1f;color:#f2f2f2}#pa-menu a{color:#f2f2f2}#pa-menu a:hover{background:#263033}#pa-menu a[aria-current]{background:#3a2029;color:#f8bcd1}}
+</style>
+<button id="pa-btn" type="button" aria-label="Switch app" aria-expanded="false" aria-controls="pa-menu"><svg viewBox="0 0 20 20"><rect x="2" y="2" width="6.5" height="6.5" rx="2"/><rect x="11.5" y="2" width="6.5" height="6.5" rx="2"/><rect x="2" y="11.5" width="6.5" height="6.5" rx="2"/><rect x="11.5" y="11.5" width="6.5" height="6.5" rx="2"/></svg></button>
+<div id="pa-menu" role="navigation" aria-label="Paul's apps"><a href="https://claude.ai/artifact/18zqacPHAJz1sUMcbVeVrn"><i style="background:#6b7375"></i>All apps</a><a href="https://claude.ai/artifact/8UuYdaKWRfXhUtHa4uLchh"><i style="background:#1e4045"></i>Bath Estate</a><a href="https://claude.ai/artifact/CmDrm9tcXB9MyXrS5L4tuS"><i style="background:#222"></i>Gym</a><a href="https://claude.ai/artifact/JjuY6ABTHDnRkF7xrrUDTu"><i style="background:#c23d6f"></i>Pip</a><a href="https://paulheidema.github.io/netwalk/" aria-current="page"><i style="background:#1d4f5c"></i>NetWalk</a></div>
+<script>(function(){var b=document.getElementById("pa-btn"),m=document.getElementById("pa-menu");function s(o){m.classList.toggle("open",o);b.setAttribute("aria-expanded",o)}b.addEventListener("click",function(e){e.stopPropagation();s(!m.classList.contains("open"))});document.addEventListener("click",function(e){if(!m.contains(e.target))s(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")s(false)});})();</script>
+<!-- /pauls-apps-switcher -->
 </body>
 </html>
